@@ -1,0 +1,19 @@
+/**
+ * SEOries Markdown Generator - Admin Meta Box Styles
+ *
+ * Scoped styles for the post edit and create screen extraction rules meta box.
+ *
+ * @package SEOries_Markdown_Generator
+ */
+
+.ai-md-meta-main-selector {
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.ai-md-meta-excluded-selectors {
+	width: 100%;
+	box-sizing: border-box;
+	font-family: monospace;
+	font-size: 12px;
+}

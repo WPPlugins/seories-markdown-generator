@@ -1,0 +1,687 @@
+# Translation of SEOries Markdown Generator in Turkish
+# Copyright (C) 2026 Mahmut Orkun Köksalan
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: SEOries Markdown Generator 0.1.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/seories-markdown-generator\n"
+"POT-Creation-Date: 2026-08-30 23:27+0000\n"
+"PO-Revision-Date: 2026-08-30 23:27+0000\n"
+"Last-Translator: Mahmut Orkun Köksalan\n"
+"Language-Team: Turkish\n"
+"Language: tr_TR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Generator: SEOries Markdown Generator PO Tool\n"
+"X-Domain: seories-markdown-generator\n"
+
+#: includes/class-admin-preview-controller.php:120
+#: includes/class-admin-settings-controller.php:255
+#: includes/class-admin-settings-controller.php:256
+msgid "SEOries Markdown Generator"
+msgstr "SEOries Markdown Generator"
+
+#: includes/class-admin-preview-controller.php:161
+msgid "Configure custom Markdown output and selector rules for this content."
+msgstr "Bu içeriğe özel Markdown çıktı ve selector kurallarını belirleyin."
+
+#: includes/class-admin-preview-controller.php:164
+msgid "Custom Main Content Selector:"
+msgstr "Özel Ana İçerik Selector'ü:"
+
+#: includes/class-admin-preview-controller.php:165
+msgid "Example: .post-custom-body"
+msgstr "Örn: .post-custom-body"
+
+#: includes/class-admin-preview-controller.php:168
+msgid "Excluded Selectors:"
+msgstr "Hariç Tutulacak Selector'lar:"
+
+#: includes/class-admin-preview-controller.php:172
+msgid "Markdown Preview"
+msgstr "Markdown Önizleme"
+
+#: includes/class-admin-preview-controller.php:403
+msgid "Canonical HTML could not be fetched; parsed raw post_content directly."
+msgstr "Canonical HTML çekilemedi; doğrudan post_content içeriği ayrıştırıldı."
+
+#: includes/class-admin-preview-controller.php:458
+msgid "Markdown Preview - %s"
+msgstr "Markdown Preview - %s"
+
+#: includes/class-admin-preview-controller.php:594
+msgid "Markdown Preview: %s"
+msgstr "Markdown Önizleme: %s"
+
+#: includes/class-admin-preview-controller.php:602
+msgid "Test Output Rules Without Saving (Ad-hoc Testing)"
+msgstr "Çıktı Kurallarını Kaydetmeden Dene (Ad-hoc Testing)"
+
+#: includes/class-admin-preview-controller.php:611
+msgid "Test Main Content Selector:"
+msgstr "Deneme Ana İçerik Selector'ü:"
+
+#: includes/class-admin-preview-controller.php:612
+msgid "Example: article.post or .entry-content"
+msgstr "Örn: article.post veya .entry-content"
+
+#: includes/class-admin-preview-controller.php:615
+msgid "Test Excluded Selectors (One per line):"
+msgstr "Deneme Hariç Tutulacak Selector'lar (Satır satır):"
+
+#: includes/class-admin-preview-controller.php:621
+msgid "Update Preview"
+msgstr "Önizlemeyi Güncelle"
+
+#: includes/class-admin-preview-controller.php:635
+msgid "Reset to Saved Rules"
+msgstr "Kayıtlı Kurallara Dön"
+
+#: includes/class-admin-preview-controller.php:642
+msgid "Active Root Selector:"
+msgstr "Etkin Kök Seçici:"
+
+#: includes/class-admin-preview-controller.php:646
+msgid "Applied Selectors:"
+msgstr "Uygulanan Seçiciler:"
+
+#: includes/class-admin-preview-controller.php:650
+msgid "Matched Elements:"
+msgstr "Eşleşen Öğeler:"
+
+#: includes/class-admin-preview-controller.php:655
+msgid "Fail-Safe Fallback Active"
+msgstr "Fail-Safe Fallback Devrede"
+
+#: includes/class-admin-preview-controller.php:670
+msgid "Error:"
+msgstr "Hata:"
+
+#: includes/class-admin-preview-controller.php:671
+msgid "Markdown content could not be generated or returned empty."
+msgstr "Markdown içeriği oluşturulamadı veya boş döndü."
+
+#: includes/class-admin-preview-controller.php:680
+msgid "Copy to Clipboard"
+msgstr "Panoya Kopyala"
+
+#: includes/class-admin-preview-controller.php:681
+msgid "Download as .md File"
+msgstr ".md Dosyası Olarak İndir"
+
+#: includes/class-admin-preview-controller.php:682
+msgid "Copied to clipboard."
+msgstr "Panoya kopyalandı."
+
+#: includes/class-admin-preview-controller.php:682
+msgid "Automatic copy failed. You can select the text and use Ctrl+C."
+msgstr "Otomatik kopyalama başarısız oldu. Metni seçerek Ctrl+C kullanabilirsiniz."
+
+#: includes/class-admin-settings-controller.php:122
+msgid "General Settings"
+msgstr "Genel Ayarlar"
+
+#: includes/class-admin-settings-controller.php:129
+msgid "Markdown Delivery via Accept Header"
+msgstr "Accept ile Markdown Sunumu"
+
+#: includes/class-admin-settings-controller.php:137
+msgid "Automatic AI Bot Delivery"
+msgstr "AI Botlarına Otomatik Sunum"
+
+#: includes/class-admin-settings-controller.php:146
+msgid "AI Bot Selection"
+msgstr "AI Bot Seçimi"
+
+#: includes/class-admin-settings-controller.php:153
+#: includes/class-admin-settings-controller.php:664
+msgid "Search Indexer and User Request Bots"
+msgstr "Arama ve Kullanıcı İstek Botları"
+
+#: includes/class-admin-settings-controller.php:161
+#: includes/class-admin-settings-controller.php:713
+msgid "Model Training Bots"
+msgstr "Eğitim Amaçlı Botlar"
+
+#: includes/class-admin-settings-controller.php:170
+msgid "Markdown Content Scope"
+msgstr "Markdown İçerik Kapsamı"
+
+#: includes/class-admin-settings-controller.php:177
+#: includes/class-admin-settings-controller.php:757
+msgid "Singular Post Types"
+msgstr "Tekil İçerik Türleri"
+
+#: includes/class-admin-settings-controller.php:185
+#: includes/class-admin-settings-controller.php:789
+msgid "General and Archive Scope"
+msgstr "Genel ve Arşiv Kapsamı"
+
+#: includes/class-admin-settings-controller.php:194
+msgid "Markdown Output Rules & Selector Management"
+msgstr "Markdown Çıktı Kuralları ve Selector Yönetimi"
+
+#: includes/class-admin-settings-controller.php:201
+msgid "Global Rules (All Content)"
+msgstr "Global Kurallar (Tüm Çıktılar)"
+
+#: includes/class-admin-settings-controller.php:209
+msgid "Post Type Rules (CPT)"
+msgstr "İçerik Türüne Özel Kurallar (CPT)"
+
+#: includes/class-admin-settings-controller.php:217
+msgid "Archive Context Rules"
+msgstr "Arşiv Bağlamlarına Özel Kurallar"
+
+#: includes/class-admin-settings-controller.php:226
+msgid "Cache & Performance Settings"
+msgstr "Önbellek ve Performans Ayarları"
+
+#: includes/class-admin-settings-controller.php:233
+msgid "Markdown Caching"
+msgstr "Markdown Önbellekleme"
+
+#: includes/class-admin-settings-controller.php:241
+msgid "Cache Lifetime (TTL)"
+msgstr "Önbellek Süresi (TTL)"
+
+#: includes/class-admin-settings-controller.php:270
+msgid "You do not have sufficient permissions to access this page."
+msgstr "Bu sayfayı görüntülemek için yeterli yetkiniz yok."
+
+#: includes/class-admin-settings-controller.php:292
+msgid "%d Hours"
+msgstr "%d Saat"
+
+#: includes/class-admin-settings-controller.php:292
+msgid "%d Minutes"
+msgstr "%d Dakika"
+
+#: includes/class-admin-settings-controller.php:300
+msgid "SEOries Markdown Generator Settings"
+msgstr "SEOries Markdown Generator Ayarları"
+
+#: includes/class-admin-settings-controller.php:301
+msgid "Secure and structured Markdown delivery engine for LLMs, AI systems, and crawlers."
+msgstr "LLM'ler, AI sistemleri ve crawler'lar için güvenli ve yapılandırılmış Markdown teslimat motoru."
+
+#: includes/class-admin-settings-controller.php:311
+msgid "Settings successfully restored to defaults."
+msgstr "Ayarlar başarıyla varsayılanlara döndürüldü."
+
+#: includes/class-admin-settings-controller.php:317
+msgid "Markdown cache cleared successfully."
+msgstr "Markdown önbelleği başarıyla temizlendi."
+
+#: includes/class-admin-settings-controller.php:325
+msgid "Accept Negotiation"
+msgstr "Accept Negotiation"
+
+#: includes/class-admin-settings-controller.php:327
+#: includes/class-admin-settings-controller.php:338
+#: includes/class-admin-settings-controller.php:368
+msgid "Active"
+msgstr "Aktif"
+
+#: includes/class-admin-settings-controller.php:327
+#: includes/class-admin-settings-controller.php:330
+#: includes/class-admin-settings-controller.php:338
+#: includes/class-admin-settings-controller.php:368
+msgid "Disabled"
+msgstr "Kapalı"
+
+#: includes/class-admin-settings-controller.php:330
+msgid "text/markdown"
+msgstr "text/markdown"
+
+#: includes/class-admin-settings-controller.php:331
+msgid "Content representation over canonical URL"
+msgstr "Canonical URL üzerinden içerik temsili"
+
+#: includes/class-admin-settings-controller.php:336
+msgid "AI Bot Delivery"
+msgstr "AI Bot Teslimatı"
+
+#: includes/class-admin-settings-controller.php:344
+msgid "%d AI Bots Allowed"
+msgstr "%d AI Botu İzinli"
+
+#: includes/class-admin-settings-controller.php:344
+msgid "None Selected"
+msgstr "Seçim Yok"
+
+#: includes/class-admin-settings-controller.php:347
+msgid "Automatic delivery via User-Agent detection"
+msgstr "User-Agent tespitiyle otomatik sunum"
+
+#: includes/class-admin-settings-controller.php:352
+#: includes/class-admin-settings-controller.php:512
+msgid "Content Scope"
+msgstr "İçerik Kapsamı"
+
+#: includes/class-admin-settings-controller.php:353
+msgid "Configured"
+msgstr "Yapılandırıldı"
+
+#: includes/class-admin-settings-controller.php:358
+msgid "%1$d Types / %2$d Archives"
+msgstr "%1$d Tür / %2$d Arşiv"
+
+#: includes/class-admin-settings-controller.php:361
+msgid "Singular posts, pages, CPTs & taxonomies"
+msgstr "Tekil yazılar, sayfalar, CPT & taksonomiler"
+
+#: includes/class-admin-settings-controller.php:366
+msgid "Cache"
+msgstr "Önbellek (Cache)"
+
+#: includes/class-admin-settings-controller.php:375
+msgid "TTL: %s | Per-page caching"
+msgstr "TTL: %s | Sayfa başına önbellek"
+
+#: includes/class-admin-settings-controller.php:446
+msgid "Maintenance and Operation Tools"
+msgstr "Bakım ve İşlem Araçları"
+
+#: includes/class-admin-settings-controller.php:447
+msgid "Safely manage cache invalidation and restore factory default settings from this section."
+msgstr "Önbellek yönetimi ve varsayılan ayarlara dönme işlemlerini bu alandan güvenle gerçekleştirebilirsiniz."
+
+#: includes/class-admin-settings-controller.php:451
+#: includes/class-admin-settings-controller.php:458
+msgid "Clear Cache"
+msgstr "Önbelleği Temizle"
+
+#: includes/class-admin-settings-controller.php:453
+msgid "Manually invalidates all cached Markdown responses. Next request will freshly regenerate content."
+msgstr "Oluşturulmuş ve önbelleğe alınmış tüm Markdown yanıtlarını manuel olarak geçersiz kılar. Bir sonraki istekte içerik yeniden taze olarak oluşturulur."
+
+#: includes/class-admin-settings-controller.php:464
+#: includes/class-admin-settings-controller.php:471
+msgid "Reset to Defaults"
+msgstr "Varsayılan Ayarlara Dön"
+
+#: includes/class-admin-settings-controller.php:466
+msgid "Restores all plugin settings to safe initial defaults. Your posts, post meta, and other plugin data remain unaffected."
+msgstr "Tüm eklenti ayarlarını ilk kurulumdaki güvenli varsayılan değerlere döndürür. İçerikleriniz, post meta veya diğer eklenti ayarlarınız bundan etkilenmez."
+
+#: includes/class-admin-settings-controller.php:468
+msgid "Are you sure you want to restore all plugin settings to default values?"
+msgstr "Tüm eklenti ayarlarını varsayılanlara döndürmek istediğinizden emin misiniz?"
+
+#: includes/class-admin-settings-controller.php:510
+msgid "General Delivery"
+msgstr "Genel Teslimat"
+
+#: includes/class-admin-settings-controller.php:511
+msgid "AI Bots"
+msgstr "AI Botları"
+
+#: includes/class-admin-settings-controller.php:513
+msgid "Selectors & Rules"
+msgstr "Selector & Kurallar"
+
+#: includes/class-admin-settings-controller.php:514
+msgid "Cache & Performance"
+msgstr "Önbellek & Performans"
+
+#: includes/class-admin-settings-controller.php:515
+msgid "Maintenance & Tools"
+msgstr "Bakım & İşlemler"
+
+#: includes/class-admin-settings-controller.php:550
+msgid "Save Changes"
+msgstr "Değişiklikleri Kaydet"
+
+#: includes/class-admin-settings-controller.php:551
+msgid "Markdown cache is automatically refreshed when settings are saved."
+msgstr "Ayarlar kaydedildiğinde Markdown önbelleği otomatik olarak güncellenir."
+
+#: includes/class-admin-settings-controller.php:599
+msgid "Configure Markdown delivery preferences for HTTP Accept header and AI bots over canonical URLs."
+msgstr "Canonical URL üzerinden HTTP Accept başlığı ve AI botları için Markdown sunum tercihlerini yapılandırın."
+
+#: includes/class-admin-settings-controller.php:612
+msgid "Serve Markdown on HTTP Accept request (Recommended)"
+msgstr "HTTP Accept isteğinde Markdown sun (Önerilen)"
+
+#: includes/class-admin-settings-controller.php:615
+msgid "Serves Markdown representation when a client requests the canonical URL with Accept: text/markdown header. Normal visitors and search engines continue to receive HTML."
+msgstr "Bir istemci canonical URL’yi Accept: text/markdown başlığıyla istediğinde aynı URL üzerinden Markdown yanıtı sunar. Normal ziyaretçiler ve arama motorları HTML görmeye devam eder."
+
+#: includes/class-admin-settings-controller.php:630
+msgid "Automatically serve Markdown to selected AI bots"
+msgstr "Seçili AI botlarına otomatik Markdown sun"
+
+#: includes/class-admin-settings-controller.php:633
+msgid "When enabled, selected AI bots receive clean Markdown automatically even with standard Accept headers. If no bots are selected, automatic delivery is not performed."
+msgstr "Etkinleştirildiğinde, aşağıda seçilmiş AI botları canonical URL’yi standart Accept başlığıyla istese bile otomatik olarak temiz Markdown alır. Hiçbir bot seçilmemişse otomatik teslimat yapılmaz."
+
+#: includes/class-admin-settings-controller.php:645
+msgid "Select AI bots and clients eligible for automatic Markdown delivery."
+msgstr "Otomatik Markdown teslimatı yapılacak AI botlarını ve istemcilerini belirleyin."
+
+#: includes/class-admin-settings-controller.php:648
+msgid "Security Notice:"
+msgstr "Güvenlik Notu:"
+
+#: includes/class-admin-settings-controller.php:649
+msgid "User-Agent matching is not an authentication mechanism. User-Agent headers can be spoofed. This feature only selects representation format (HTML/Markdown) and never grants access to private, draft, or unauthorized content."
+msgstr "User-Agent eşleşmesi bir kimlik doğrulama yöntemi değildir. User-Agent değerleri taklit edilebilir. Bu özellik yalnızca içerik temsili (HTML/Markdown) seçer; özel, taslak veya yetkisiz içeriğe erişim sağlamaz."
+
+#: includes/class-admin-settings-controller.php:669
+msgid "Other"
+msgstr "Diğer"
+
+#: includes/class-admin-settings-controller.php:708
+msgid "Training Bots Advisory:"
+msgstr "Eğitim Botları Uyarısı:"
+
+#: includes/class-admin-settings-controller.php:709
+msgid "These crawlers are associated with model development and training data collection. Enabling them does not guarantee direct search traffic or attribution. Disabled by default."
+msgstr "Bu botlar model geliştirme ve eğitim amaçlı içerik taramasıyla ilişkilidir. Etkinleştirmek, doğrudan arama veya kaynak gösterimiyle aynı anlama gelmez. Varsayılan olarak kapalıdır."
+
+#: includes/class-admin-settings-controller.php:740
+msgid "Select which singular post types and archive pages are eligible for Markdown delivery."
+msgstr "Hangi tekil içerik türlerinin ve arşiv sayfalarının Markdown olarak sunulabileceğini seçin."
+
+#: includes/class-admin-settings-controller.php:753
+msgid "No eligible public post types found."
+msgstr "Uygun genel içerik türü bulunamadı."
+
+#: includes/class-admin-settings-controller.php:770
+msgid "Only public, queryable, and non-system-excluded post types are listed."
+msgstr "Yalnızca genel, sorgulanabilir ve sistem tarafından hariç tutulmamış içerik türleri listelenir."
+
+#: includes/class-admin-settings-controller.php:793
+msgid "Home page"
+msgstr "Ana sayfa"
+
+#: includes/class-admin-settings-controller.php:799
+msgid "Public CPT archives"
+msgstr "Public CPT arşivleri"
+
+#: includes/class-admin-settings-controller.php:805
+msgid "Category archives"
+msgstr "Kategori arşivleri"
+
+#: includes/class-admin-settings-controller.php:811
+msgid "Tag archives"
+msgstr "Etiket arşivleri"
+
+#: includes/class-admin-settings-controller.php:817
+msgid "Public custom taxonomy archives"
+msgstr "Public custom taxonomy arşivleri"
+
+#: includes/class-admin-settings-controller.php:823
+msgid "Paginated archives (/page/2/)"
+msgstr "Sayfalandırılmış arşivler (/page/2/)"
+
+#: includes/class-admin-settings-controller.php:827
+msgid "Search results, author archives, date archives, and feeds are strictly excluded by the system."
+msgstr "Arama sonuçları, yazar arşivleri, tarih arşivleri ve beslemeler sistem tarafından her durumda kapsam dışı tutulur."
+
+#: includes/class-admin-settings-controller.php:840
+msgid "Define safe CSS selectors to strip unwanted HTML blocks from theme, page builder, or plugins."
+msgstr "Tema, page builder veya eklentilerden gelen istenmeyen HTML bloklarını Markdown çıktısından temizlemek için güvenli CSS selector'ları tanımlayın."
+
+#: includes/class-admin-settings-controller.php:842
+msgid "Supported CSS Selector Syntax:"
+msgstr "Desteklenen CSS Selector Sözdizimi:"
+
+#: includes/class-admin-settings-controller.php:845
+msgid "(descendant selector)"
+msgstr "(torun seçici)"
+
+#: includes/class-admin-settings-controller.php:845
+msgid "(direct child selector)"
+msgstr "(doğrudan alt öğe seçici)"
+
+#: includes/class-admin-settings-controller.php:847
+msgid "Comma-separated groups:"
+msgstr "Virgülle ayrılmış gruplar:"
+
+#: includes/class-admin-settings-controller.php:850
+msgid "Raw XPath, *, :hover, and script injections are rejected for security. If an erroneous or overly broad selector would remove all content, the fail-safe mechanism activates to preserve content. You can test rules in the Markdown Preview panel before saving."
+msgstr "Güvenlik nedeniyle ham XPath, *, :hover veya script enjeksiyonları kabul edilmez. Hatalı veya aşırı geniş bir selector tüm içeriği silecek olursa fail-safe mekanizması devreye girer ve içerik korunur. Kuralları kaydetmeden önce içerik düzenleme ekranındaki Markdown Önizleme panelinde deneyebilirsiniz."
+
+#: includes/class-admin-settings-controller.php:867
+msgid "Global Main Content Selector (Optional):"
+msgstr "Global Ana İçerik Selector'ü (İsteğe Bağlı):"
+
+#: includes/class-admin-settings-controller.php:868
+msgid "Example: #main-content or article.post"
+msgstr "Örn: #main-content veya article.post"
+
+#: includes/class-admin-settings-controller.php:869
+msgid "If left empty, the system automatically detects the best main content container."
+msgstr "Boş bırakılırsa sistem en uygun ana içerik alanını otomatik olarak belirler."
+
+#: includes/class-admin-settings-controller.php:872
+msgid "Global Excluded Selectors (One per line):"
+msgstr "Global Hariç Tutulacak Selector'lar (Her satıra bir adet):"
+
+#: includes/class-admin-settings-controller.php:874
+msgid "Specify elements to be stripped from all Markdown representations."
+msgstr "Tüm Markdown çıktılarından çıkarılacak öğeleri belirtin."
+
+#: includes/class-admin-settings-controller.php:889
+msgid "No active public post types found."
+msgstr "Aktif public içerik türü bulunamadı."
+
+#: includes/class-admin-settings-controller.php:905
+msgid "Post Type: %1$s (%2$s)"
+msgstr "İçerik Türü: %1$s (%2$s)"
+
+#: includes/class-admin-settings-controller.php:909
+#: includes/class-admin-settings-controller.php:943
+msgid "Main Content Selector:"
+msgstr "Ana İçerik Selector'ü:"
+
+#: includes/class-admin-settings-controller.php:910
+msgid "Example: .entry-content"
+msgstr "Örn: .entry-content"
+
+#: includes/class-admin-settings-controller.php:913
+#: includes/class-admin-settings-controller.php:947
+msgid "Excluded Selectors (One per line):"
+msgstr "Hariç Tutulacak Selector'lar (Her satıra bir adet):"
+
+#: includes/class-admin-settings-controller.php:929
+msgid "Home Page"
+msgstr "Ana Sayfa (Home)"
+
+#: includes/class-admin-settings-controller.php:930
+msgid "Public CPT Archives"
+msgstr "Public CPT Arşivleri"
+
+#: includes/class-admin-settings-controller.php:931
+msgid "Category / Tag / Taxonomy Archives"
+msgstr "Kategori / Etiket / Taksonomi Arşivleri"
+
+#: includes/class-admin-settings-controller.php:944
+msgid "Example: #primary"
+msgstr "Örn: #primary"
+
+#: includes/class-admin-settings-controller.php:962
+#: includes/class-admin-settings-controller.php:1049
+msgid "You do not have sufficient permissions to perform this action."
+msgstr "Bu işlemi gerçekleştirmek için yeterli yetkiniz yok."
+
+#: includes/class-admin-settings-controller.php:988
+msgid "Persistent Object Cache (Redis/Memcached active)"
+msgstr "Persistent Object Cache (Redis/Memcached vb. etkin)"
+
+#: includes/class-admin-settings-controller.php:988
+msgid "WordPress Transients API (Database fallback)"
+msgstr "WordPress Transients API (Veritabanı fallback)"
+
+#: includes/class-admin-settings-controller.php:990
+msgid "Manage caching policy to optimize Markdown compilation performance."
+msgstr "Markdown oluşturma işlemlerinin performansını artırmak için önbellek politikasını yönetin."
+
+#: includes/class-admin-settings-controller.php:992
+msgid "Active Storage Backend:"
+msgstr "Aktif Depolama Altyapısı (Backend):"
+
+#: includes/class-admin-settings-controller.php:1008
+msgid "Cache public Markdown representations."
+msgstr "Public Markdown yanıtlarını önbelleğe al."
+
+#: includes/class-admin-settings-controller.php:1011
+msgid "Once compiled, Markdown output for visitors and AI bots is served from cache for the configured duration."
+msgstr "Ziyaretçiler ve AI botları için Markdown çıktısı bir kez üretildikten sonra belirlenen süre boyunca önbellekten sunulur."
+
+#: includes/class-admin-settings-controller.php:1024
+msgid "5 Minutes"
+msgstr "5 Dakika"
+
+#: includes/class-admin-settings-controller.php:1025
+msgid "15 Minutes"
+msgstr "15 Dakika"
+
+#: includes/class-admin-settings-controller.php:1026
+msgid "1 Hour"
+msgstr "1 Saat"
+
+#: includes/class-admin-settings-controller.php:1027
+msgid "6 Hours"
+msgstr "6 Saat"
+
+#: includes/class-admin-settings-controller.php:1028
+msgid "24 Hours"
+msgstr "24 Hours"
+
+#: includes/class-admin-settings-controller.php:1037
+msgid "Determine the maximum duration cached Markdown representations remain valid."
+msgstr "Önbelleğin en fazla ne kadar süre geçerli kalacağını belirleyin."
+
+#: includes/class-ai-bot-registry.php:130
+msgid "Search indexing bot used to discover and display websites in ChatGPT search results."
+msgstr "ChatGPT arama sonuçlarında siteleri bulmak ve göstermek için kullanılan arama botu."
+
+#: includes/class-ai-bot-registry.php:138
+msgid "User-directed client visiting web pages upon prompt in ChatGPT."
+msgstr "Kullanıcının isteği üzerine bir web sayfasını ziyaret eden istemci."
+
+#: includes/class-ai-bot-registry.php:148
+msgid "Search indexing bot used to improve Claude search answer quality."
+msgstr "Claude arama sonuçlarının kalitesini geliştiren arama botu."
+
+#: includes/class-ai-bot-registry.php:156
+msgid "User-directed client fetching web page content upon Claude user request."
+msgstr "Kullanıcı isteğiyle sayfa içeriğini alan istemci."
+
+#: includes/class-ai-bot-registry.php:166
+msgid "Search indexer bot used by Perplexity to find and cite web pages."
+msgstr "Perplexity arama sonuçlarında siteleri bulmak ve ilişkilendirmek için kullanılan bot."
+
+#: includes/class-ai-bot-registry.php:174
+msgid "User-directed client fetching page content upon Perplexity user request."
+msgstr "Kullanıcı isteği üzerine sayfayı ziyaret eden istemci."
+
+#: includes/class-ai-bot-registry.php:184
+msgid "Web crawler gathering training datasets for OpenAI AI models."
+msgstr "OpenAI yapay zeka modellerinin eğitimi ve geliştirilmesi için web içeriğini toplayan tarayıcı bot."
+
+#: includes/class-ai-bot-registry.php:192
+msgid "Web crawler gathering training datasets for Anthropic AI models."
+msgstr "Anthropic yapay zeka modellerinin eğitimi ve geliştirilmesi için web içeriğini toplayan bot."
+
+#: includes/class-rendered-content-extractor.php:212
+msgid "DOMDocument or DOMXPath extension is missing."
+msgstr "DOMDocument or DOMXPath extension is missing."
+
+#: includes/class-rendered-content-extractor.php:244
+msgid "HTML parsing failed."
+msgstr "HTML parsing failed."
+
+#: includes/class-rendered-content-extractor.php:281
+msgid "Main content selector did not match any elements; automatic selection used."
+msgstr "Ana içerik selector'ü hiçbir öğeyle eşleşmedi; otomatik seçim kullanıldı."
+
+#: includes/class-rendered-content-extractor.php:320
+msgid "Safe default extraction used because exclusion rules would remove all content."
+msgstr "Kurallar içeriği tamamen kaldıracağı için güvenli varsayılan çıktı kullanıldı."
+
+#: includes/class-rendered-content-extractor.php:713
+msgid "Selector \"%s\" is invalid and could not be applied."
+msgstr "\"%s\" selector'ü geçersiz olduğu için uygulanamadı."
+
+#: includes/class-rendered-content-extractor.php:735
+#: includes/class-rendered-content-extractor.php:753
+msgid "Selector \"%s\" was prevented from removal because it targets the main content root container."
+msgstr "\"%s\" selector'ü ana içerik kökünü hedeflediği için kaldırılması engellendi."
+
+#. translators: 1: Required PHP version, 2: Current PHP version
+#: includes/class-requirements.php:94
+msgid "SEOries Markdown Generator requires PHP version %1$s or higher. Your server is currently running PHP %2$s."
+msgstr "SEOries Markdown Generator PHP %1$s veya üstü sürüm gerektirir. Sunucunuz şu anda PHP %2$s çalıştırmaktadır."
+
+#. translators: 1: Required WordPress version, 2: Current WordPress version
+#: includes/class-requirements.php:106
+msgid "SEOries Markdown Generator requires WordPress version %1$s or higher. Your site is currently running WordPress %2$s."
+msgstr "SEOries Markdown Generator WordPress %1$s veya üstü sürüm gerektirir. Siteniz şu anda WordPress %2$s çalıştırmaktadır."
+
+#: includes/class-requirements.php:119
+msgid "SEOries Markdown Generator Plugin Activation Notice:"
+msgstr "SEOries Markdown Generator Plugin Activation Notice:"
+
+
+#: includes/class-admin-settings-controller.php
+msgid "Pro Features"
+msgstr "Pro Özellikler"
+
+#: includes/class-admin-settings-controller.php
+msgid "Unlock Premium AI Markdown Generator Pro Features"
+msgstr "AI Markdown Generator Pro Özelliklerini Açın"
+
+#: includes/class-admin-settings-controller.php
+msgid "Take control of your site's AI representation with automated manifests, granular bot policy rules, targeted cache purging, and diagnostic tools."
+msgstr "Otomatik bildirimler, ayrıntılı bot politikası kuralları, hedefli önbellek temizleme ve teşhis araçlarıyla sitenizin AI temsilini kontrol altına alın."
+
+#: includes/class-admin-settings-controller.php
+msgid "/llms.txt & /llms-full.txt Engine"
+msgstr "/llms.txt ve /llms-full.txt Motoru"
+
+#: includes/class-admin-settings-controller.php
+msgid "Generate standardized site manifests conforming to llmstxt.org specs for LLMs, AI agents, and search crawlers."
+msgstr "LLM'ler, AI ajanları ve arama motoru tarayıcıları için llmstxt.org standartlarına uygun site bildirimleri oluşturun."
+
+#: includes/class-admin-settings-controller.php
+msgid "Granular Bot Policies"
+msgstr "Granüler Bot Politikaları"
+
+#: includes/class-admin-settings-controller.php
+msgid "Enforce custom delivery policies per User-Agent token (Markdown Auto, HTML Only, or Disabled) with built-in presets."
+msgstr "User-Agent bazında varsayılan hazır ayarlar ile özel teslimat politikaları (Markdown Otomatik, Yalnızca HTML veya Devre Dışı) uygulayın."
+
+#: includes/class-admin-settings-controller.php
+msgid "Cloudflare CDN Purge & Cache Warmup"
+msgstr "Cloudflare CDN Temizleme ve Önbellek Ön Isıtma"
+
+#: includes/class-admin-settings-controller.php
+msgid "Automatically purge Cloudflare CDN edge cache on post updates and execute background cache warming for high performance."
+msgstr "İçerik güncellemelerinde Cloudflare CDN önbelleğini otomatik temizleyin ve yüksek performans için arka planda önbellek ön ısıtma çalıştırın."
+
+#: includes/class-admin-settings-controller.php
+msgid "Extraction Diagnostics"
+msgstr "Çıkarma Teşhisi"
+
+#: includes/class-admin-settings-controller.php
+msgid "Visually inspect DOM element selection, loss ratio metrics, baseline vs extracted character lengths, and fallback behavior."
+msgstr "DOM ögesi seçimini, içerik kayıp oranlarını, karakter uzunluklarını ve yedek çıkarma davranışını görsel olarak inceleyin."
+
+#: includes/class-admin-settings-controller.php
+msgid "Pro Feature"
+msgstr "PRO ÖZELLİK"
+
+#: includes/class-admin-settings-controller.php
+msgid "Ready to upgrade to AI Markdown Generator Pro?"
+msgstr "AI Markdown Generator Pro'ya yükseltmeye hazır mısınız?"
+
+#: includes/class-admin-settings-controller.php
+msgid "Activate your Pro License to instantly unlock all features across your site."
+msgstr "Sitenizdeki tüm özellikleri anında açmak için Pro Lisansınızı aktifleştirin."
