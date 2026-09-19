@@ -323,12 +323,12 @@ class Admin_Settings_Controller {
 			<div class="ai-md-header">
 				<div class="ai-md-header-title">
 					<div class="ai-md-icon-badge" aria-hidden="true">
-						<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 64 64" role="img" aria-label="<?php esc_attr_e( 'SEOries Markdown Generator', 'seories-markdown-generator' ); ?>">
-							<rect width="64" height="64" rx="14" fill="#111820"/>
-							<path d="M10 43 22 25q2-3 5 0l9 12 9-12q1-2 4-2h7" fill="none" stroke="#F7FAFC" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-							<path d="M26 32 32 41" fill="none" stroke="#12A8F4" stroke-width="4.5" stroke-linecap="round"/>
-							<path d="M56 23h-5q-7 0-7 7v7q0 7 7 7h5" fill="none" stroke="#F7FAFC" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-						</svg>
+						<?php
+						$icon_url = function_exists( 'plugins_url' )
+							? plugins_url( 'assets/images/icon.svg', AI_MARKDOWN_GENERATOR_FILE )
+							: AI_MARKDOWN_GENERATOR_URL . 'assets/images/icon.svg';
+						?>
+						<img src="<?php echo esc_url( $icon_url ); ?>" width="44" height="44" alt="<?php esc_attr_e( 'SEOries Markdown Generator', 'seories-markdown-generator' ); ?>" />
 					</div>
 					<div>
 						<div class="ai-md-header-heading"><?php esc_html_e( 'SEOries Markdown Generator Settings', 'seories-markdown-generator' ); ?></div>
@@ -883,43 +883,64 @@ class Admin_Settings_Controller {
 		?>
 		<fieldset>
 			<legend class="screen-reader-text"><span><?php esc_html_e( 'General and Archive Scope', 'seories-markdown-generator' ); ?></span></legend>
-			<div style="margin-bottom: 6px;">
+			<p class="description" style="margin-bottom: 8px;">
+				<?php esc_html_e( 'Choose which public archive pages can provide a Markdown representation when requested. Regular visitors and traditional search crawlers continue to receive normal HTML.', 'seories-markdown-generator' ); ?>
+			</p>
+			<div style="margin-bottom: 8px;">
 				<label>
 					<input type="checkbox" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[enable_home]" value="1" <?php checked( $home_enabled, true ); ?>>
 					<strong><?php esc_html_e( 'Home page', 'seories-markdown-generator' ); ?></strong>
 				</label>
+				<p class="description" style="margin: 2px 0 0 24px;">
+					<?php esc_html_e( 'Your site\'s main front page.', 'seories-markdown-generator' ); ?>
+				</p>
 			</div>
-			<div style="margin-bottom: 6px;">
+			<div style="margin-bottom: 8px;">
 				<label>
 					<input type="checkbox" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[enable_cpt_archives]" value="1" <?php checked( $cpt_enabled, true ); ?>>
 					<strong><?php esc_html_e( 'Public CPT archives', 'seories-markdown-generator' ); ?></strong>
 				</label>
+				<p class="description" style="margin: 2px 0 0 24px;">
+					<?php esc_html_e( 'Listing pages for public custom content types, such as projects or products.', 'seories-markdown-generator' ); ?>
+				</p>
 			</div>
-			<div style="margin-bottom: 6px;">
+			<div style="margin-bottom: 8px;">
 				<label>
 					<input type="checkbox" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[enable_category_archives]" value="1" <?php checked( $cat_enabled, true ); ?>>
 					<strong><?php esc_html_e( 'Category archives', 'seories-markdown-generator' ); ?></strong>
 				</label>
+				<p class="description" style="margin: 2px 0 0 24px;">
+					<?php esc_html_e( 'Listing pages for posts in a category.', 'seories-markdown-generator' ); ?>
+				</p>
 			</div>
-			<div style="margin-bottom: 6px;">
+			<div style="margin-bottom: 8px;">
 				<label>
 					<input type="checkbox" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[enable_tag_archives]" value="1" <?php checked( $tag_enabled, true ); ?>>
 					<strong><?php esc_html_e( 'Tag archives', 'seories-markdown-generator' ); ?></strong>
 				</label>
+				<p class="description" style="margin: 2px 0 0 24px;">
+					<?php esc_html_e( 'Listing pages for posts with a tag.', 'seories-markdown-generator' ); ?>
+				</p>
 			</div>
-			<div style="margin-bottom: 6px;">
+			<div style="margin-bottom: 8px;">
 				<label>
 					<input type="checkbox" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[enable_taxonomy_archives]" value="1" <?php checked( $tax_enabled, true ); ?>>
 					<strong><?php esc_html_e( 'Public custom taxonomy archives', 'seories-markdown-generator' ); ?></strong>
 				</label>
+				<p class="description" style="margin: 2px 0 0 24px;">
+					<?php esc_html_e( 'Listing pages for public custom classifications created by your theme or plugins.', 'seories-markdown-generator' ); ?>
+				</p>
 			</div>
-			<div style="margin-bottom: 6px;">
+			<div style="margin-bottom: 8px;">
 				<label>
 					<input type="checkbox" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[enable_pagination]" value="1" <?php checked( $paged_enabled, true ); ?>>
 					<strong><?php esc_html_e( 'Paginated archives (/page/2/)', 'seories-markdown-generator' ); ?></strong>
 				</label>
+				<p class="description" style="margin: 2px 0 0 24px;">
+					<?php esc_html_e( 'Later pages of long archive listings.', 'seories-markdown-generator' ); ?>
+				</p>
 			</div>
-			<p class="description">
+			<p class="description" style="margin-top: 10px;">
 				<?php esc_html_e( 'Search results, author archives, date archives, and feeds are strictly excluded by the system.', 'seories-markdown-generator' ); ?>
 			</p>
 		</fieldset>

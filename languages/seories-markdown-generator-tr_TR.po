@@ -3,7 +3,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SEOries Markdown Generator 0.1.1\n"
+"Project-Id-Version: SEOries Markdown Generator 0.1.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/seories-markdown-generator\n"
 "POT-Creation-Date: 2026-08-30 23:27+0000\n"
 "PO-Revision-Date: 2026-08-30 23:27+0000\n"
@@ -395,31 +395,59 @@ msgstr "Uygun genel içerik türü bulunamadı."
 msgid "Only public, queryable, and non-system-excluded post types are listed."
 msgstr "Yalnızca genel, sorgulanabilir ve sistem tarafından hariç tutulmamış içerik türleri listelenir."
 
-#: includes/class-admin-settings-controller.php:793
+#: includes/class-admin-settings-controller.php:887
+msgid "Choose which public archive pages can provide a Markdown representation when requested. Regular visitors and traditional search crawlers continue to receive normal HTML."
+msgstr "İstendiğinde hangi genel arşiv sayfalarının Markdown temsili sunabileceğini seçin. Normal ziyaretçiler ve geleneksel arama motoru tarayıcıları normal HTML almaya devam eder."
+
+#: includes/class-admin-settings-controller.php:893
 msgid "Home page"
 msgstr "Ana sayfa"
 
-#: includes/class-admin-settings-controller.php:799
+#: includes/class-admin-settings-controller.php:896
+msgid "Your site's main front page."
+msgstr "Sitenizin ana ön sayfası."
+
+#: includes/class-admin-settings-controller.php:902
 msgid "Public CPT archives"
 msgstr "Public CPT arşivleri"
 
-#: includes/class-admin-settings-controller.php:805
+#: includes/class-admin-settings-controller.php:905
+msgid "Listing pages for public custom content types, such as projects or products."
+msgstr "Projeler veya ürünler gibi herkese açık özel içerik türlerinin listeleme sayfaları."
+
+#: includes/class-admin-settings-controller.php:911
 msgid "Category archives"
 msgstr "Kategori arşivleri"
 
-#: includes/class-admin-settings-controller.php:811
+#: includes/class-admin-settings-controller.php:914
+msgid "Listing pages for posts in a category."
+msgstr "Belirli bir kategorideki yazıların listeleme sayfaları."
+
+#: includes/class-admin-settings-controller.php:920
 msgid "Tag archives"
 msgstr "Etiket arşivleri"
 
-#: includes/class-admin-settings-controller.php:817
+#: includes/class-admin-settings-controller.php:923
+msgid "Listing pages for posts with a tag."
+msgstr "Belirli bir etikete sahip yazıların listeleme sayfaları."
+
+#: includes/class-admin-settings-controller.php:929
 msgid "Public custom taxonomy archives"
 msgstr "Public custom taxonomy arşivleri"
 
-#: includes/class-admin-settings-controller.php:823
+#: includes/class-admin-settings-controller.php:932
+msgid "Listing pages for public custom classifications created by your theme or plugins."
+msgstr "Temanız veya eklentileriniz tarafından oluşturulan herkese açık özel sınıflandırmaların listeleme sayfaları."
+
+#: includes/class-admin-settings-controller.php:938
 msgid "Paginated archives (/page/2/)"
 msgstr "Sayfalandırılmış arşivler (/page/2/)"
 
-#: includes/class-admin-settings-controller.php:827
+#: includes/class-admin-settings-controller.php:941
+msgid "Later pages of long archive listings."
+msgstr "Uzun arşiv listelerinin sonraki sayfaları."
+
+#: includes/class-admin-settings-controller.php:946
 msgid "Search results, author archives, date archives, and feeds are strictly excluded by the system."
 msgstr "Arama sonuçları, yazar arşivleri, tarih arşivleri ve beslemeler sistem tarafından her durumda kapsam dışı tutulur."
 

@@ -1,10 +1,10 @@
 === SEOries Markdown Generator ===
 Contributors: orkun53
-Tags: markdown, ai, llm, content-negotiation, text
+Tags: markdown, ai, llm, seo, content negotiation
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.1.1
+Stable tag: 0.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -85,6 +85,10 @@ Translations for official WordPress.org releases are managed via translate.wordp
 5. Single post Markdown Preview modal with copy to clipboard and `.md` file download.
 
 == Changelog ==
+
+= 0.1.2 =
+* Added descriptive helper texts to archive scope settings.
+* Added Turkish translations for archive scope guidance.
 
 = 0.1.0 =
 * Initial stable release.

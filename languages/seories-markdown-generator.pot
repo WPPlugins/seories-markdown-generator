@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SEOries Markdown Generator 0.1.1\n"
+"Project-Id-Version: SEOries Markdown Generator 0.1.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/seories-markdown-generator\n"
 "Last-Translator: Mahmut Orkun Köksalan\n"
 "Language-Team: Turkish\n"
@@ -392,31 +392,59 @@ msgstr ""
 msgid "Only public, queryable, and non-system-excluded post types are listed."
 msgstr ""
 
-#: includes/class-admin-settings-controller.php:793
+#: includes/class-admin-settings-controller.php:887
+msgid "Choose which public archive pages can provide a Markdown representation when requested. Regular visitors and traditional search crawlers continue to receive normal HTML."
+msgstr ""
+
+#: includes/class-admin-settings-controller.php:893
 msgid "Home page"
 msgstr ""
 
-#: includes/class-admin-settings-controller.php:799
+#: includes/class-admin-settings-controller.php:896
+msgid "Your site's main front page."
+msgstr ""
+
+#: includes/class-admin-settings-controller.php:902
 msgid "Public CPT archives"
 msgstr ""
 
-#: includes/class-admin-settings-controller.php:805
+#: includes/class-admin-settings-controller.php:905
+msgid "Listing pages for public custom content types, such as projects or products."
+msgstr ""
+
+#: includes/class-admin-settings-controller.php:911
 msgid "Category archives"
 msgstr ""
 
-#: includes/class-admin-settings-controller.php:811
+#: includes/class-admin-settings-controller.php:914
+msgid "Listing pages for posts in a category."
+msgstr ""
+
+#: includes/class-admin-settings-controller.php:920
 msgid "Tag archives"
 msgstr ""
 
-#: includes/class-admin-settings-controller.php:817
+#: includes/class-admin-settings-controller.php:923
+msgid "Listing pages for posts with a tag."
+msgstr ""
+
+#: includes/class-admin-settings-controller.php:929
 msgid "Public custom taxonomy archives"
 msgstr ""
 
-#: includes/class-admin-settings-controller.php:823
+#: includes/class-admin-settings-controller.php:932
+msgid "Listing pages for public custom classifications created by your theme or plugins."
+msgstr ""
+
+#: includes/class-admin-settings-controller.php:938
 msgid "Paginated archives (/page/2/)"
 msgstr ""
 
-#: includes/class-admin-settings-controller.php:827
+#: includes/class-admin-settings-controller.php:941
+msgid "Later pages of long archive listings."
+msgstr ""
+
+#: includes/class-admin-settings-controller.php:946
 msgid "Search results, author archives, date archives, and feeds are strictly excluded by the system."
 msgstr ""
 
