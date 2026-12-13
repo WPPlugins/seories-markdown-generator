@@ -748,7 +748,7 @@ class Admin_Preview_Controller {
 	protected function send_raw_response( $body, array $headers = array(), $status = 200 ) {
 		$this->clean_output_buffers();
 
-		$output = is_string( $body ) ? esc_html( $body ) : '';
+		$output = is_string( $body ) ? Markdown_Renderer::prepare_download( $body ) : '';
 
 		if ( ! $this->headers_sent() ) {
 			status_header( $status );
@@ -769,7 +769,8 @@ class Admin_Preview_Controller {
 		}
 
 		if ( '' !== $output ) {
-			echo esc_html( $body );
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Prepared UTF-8 Markdown bytes, not HTML.
+			echo $output;
 		}
 
 		if ( function_exists( 'flush' ) ) {

@@ -147,11 +147,49 @@ class Archive_Resolver {
 	}
 
 	/**
+	 * Resolve the posts index independently of the static front page.
+	 *
+	 * @return Archive_Context|null
+	 */
+	private function resolve_posts_index() {
+		$paged = max( 1, (int) get_query_var( 'paged' ) );
+		if ( ! $this->get_settings()->is_home_enabled() || is_404() || ( $paged > 1 && ! $this->get_settings()->is_pagination_enabled() ) ) {
+			return null;
+		}
+
+		$title = get_bloginfo( 'name' );
+		if ( ! is_front_page() && 'page' === get_option( 'show_on_front' ) ) {
+			$page_id    = (int) get_option( 'page_for_posts' );
+			$posts_page = $page_id > 0 ? get_post( $page_id ) : null;
+			if ( ! $posts_page instanceof \WP_Post || 'publish' !== $posts_page->post_status || ! empty( $posts_page->post_password ) ) {
+				return null;
+			}
+			$title = get_the_title( $posts_page );
+		}
+
+		$url = get_pagenum_link( $paged, false );
+
+		return new Archive_Context(
+			array(
+				'context_type'  => 'posts_index',
+				'title'         => $title,
+				'canonical_url' => $url,
+				'markdown_url'  => $url,
+				'paged'         => $paged,
+			)
+		);
+	}
+
+	/**
 	 * Resolve the current queried canonical archive context.
 	 *
 	 * @return Archive_Context|null Archive_Context if matched and eligible, null otherwise.
 	 */
 	public function resolve_canonical_archive() {
+		if ( function_exists( 'is_home' ) && is_home() ) {
+			return $this->resolve_posts_index();
+		}
+
 		if ( ! function_exists( 'is_archive' ) || ! is_archive() ) {
 			return null;
 		}

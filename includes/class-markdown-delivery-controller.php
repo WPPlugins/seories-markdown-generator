@@ -242,12 +242,11 @@ class Markdown_Delivery_Controller {
 		$negotiator = $this->get_representation_negotiator();
 		$decision   = $negotiator->negotiate();
 
-		if ( ! $decision->is_markdown() && 1 !== (int) get_query_var( 'ai_md' ) ) {
-			return; // Fall through to standard WordPress HTML rendering.
-		}
-
+		$deliver = $decision->is_markdown() || 1 === (int) get_query_var( 'ai_md' );
 		if ( ! $request->is_method_allowed() ) {
-			$this->send_405( $request->is_head() );
+			if ( $deliver ) {
+				$this->send_405( $request->is_head() );
+			}
 			return;
 		}
 
@@ -256,6 +255,19 @@ class Markdown_Delivery_Controller {
 			return;
 		}
 		if ( ( defined( 'DOING_AJAX' ) && DOING_AJAX ) || ( defined( 'DOING_CRON' ) && DOING_CRON ) || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || ( defined( 'XMLRPC_REQUEST' ) && XMLRPC_REQUEST ) ) {
+			return;
+		}
+
+		if ( ! $deliver ) {
+			if ( 'negotiation_disabled' !== $decision->get_reason() && ! $this->headers_sent()
+				&& ( is_singular() || is_home() || is_front_page() || is_archive() ) ) {
+				$this->send_header( 'Vary: ' . $this->get_vary_header_value() );
+				// Even explicit Markdown requests can fall back to HTML for protected crawlers.
+				$accept = isset( $_SERVER['HTTP_ACCEPT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_ACCEPT'] ) ) : '';
+				if ( false !== stripos( $accept, 'text/markdown' ) || 'search_engine_bot_html_protection' === $decision->get_reason() ) {
+					$this->prevent_page_storage();
+				}
+			}
 			return;
 		}
 
@@ -271,6 +283,12 @@ class Markdown_Delivery_Controller {
 		if ( $archive_context ) {
 			$this->handle_archive_delivery( $archive_context, $request );
 			return;
+		}
+
+		if ( 1 !== (int) get_query_var( 'ai_md' ) && ! $this->headers_sent() ) {
+			// The requested representation is unavailable, e.g. pagination is disabled.
+			$this->send_header( 'Vary: ' . $this->get_vary_header_value() );
+			$this->prevent_page_storage();
 		}
 
 		// If legacy .md request was passed via ai_md, send 404. For canonical URL negotiation with no matching context, fall through to WP HTML.
@@ -429,6 +447,44 @@ class Markdown_Delivery_Controller {
 	}
 
 	/**
+	 * Build a semantic listing from the posts selected by WordPress for this page.
+	 *
+	 * @param Archive_Context $context Posts index context.
+	 * @return string
+	 */
+	private function render_posts_index( Archive_Context $context ) {
+		global $wp_query;
+
+		$html = '<h1>' . esc_html( $context->get_title() ) . '</h1>';
+		foreach ( $wp_query->posts as $post ) {
+			if ( ! $post instanceof \WP_Post || 'publish' !== $post->post_status || ! empty( $post->post_password ) ) {
+				continue;
+			}
+
+			$url = esc_url( get_permalink( $post ) );
+			if ( '' === $url ) {
+				continue;
+			}
+
+			$title = get_the_title( $post );
+			$html .= '<h2><a href="' . $url . '">' . esc_html( '' !== $title ? $title : get_permalink( $post ) ) . '</a></h2>';
+			if ( '' !== $post->post_excerpt ) {
+				$html .= '<p>' . esc_html( wp_strip_all_tags( $post->post_excerpt ) ) . '</p>';
+			}
+		}
+
+		$page = $context->get_paged();
+		if ( $page > 1 ) {
+			$html .= '<p><a href="' . esc_url( get_pagenum_link( $page - 1, false ) ) . '">' . esc_html__( 'Previous page', 'seories-markdown-generator' ) . '</a></p>';
+		}
+		if ( $page < (int) $wp_query->max_num_pages ) {
+			$html .= '<p><a href="' . esc_url( get_pagenum_link( $page + 1, false ) ) . '">' . esc_html__( 'Next page', 'seories-markdown-generator' ) . '</a></p>';
+		}
+
+		return $html;
+	}
+
+	/**
 	 * Handle delivery for a post type archive or taxonomy context.
 	 *
 	 * @param Archive_Context  $context Archive context.
@@ -518,7 +574,9 @@ class Markdown_Delivery_Controller {
 		// Stage 3: Content Extraction & Markdown Render.
 		$markdown = '';
 		try {
-			$clean_html  = $this->get_rendered_content_extractor()->extract( $source_response->get_body(), $effective_rules );
+			$clean_html  = 'posts_index' === $context->get_context_type()
+				? $this->render_posts_index( $context )
+				: $this->get_rendered_content_extractor()->extract( $source_response->get_body(), $effective_rules );
 			$body_md     = $this->get_content_parser()->parse( $clean_html );
 			$frontmatter = $this->get_frontmatter_generator()->generate_for_archive( $context );
 			$markdown    = $this->get_content_parser()->normalize_markdown( $frontmatter . "\n\n" . $body_md );
@@ -660,7 +718,6 @@ class Markdown_Delivery_Controller {
 			'Allow'                  => 'GET, HEAD',
 			'Content-Type'           => 'text/plain; charset=UTF-8',
 			'X-Content-Type-Options' => 'nosniff',
-			'Cache-Control'          => 'no-cache, must-revalidate, max-age=0',
 		);
 		$this->send_raw_response( 'Method Not Allowed', $headers, 405, $is_head );
 	}
@@ -684,7 +741,6 @@ class Markdown_Delivery_Controller {
 		$headers = array(
 			'Content-Type'           => 'text/plain; charset=UTF-8',
 			'X-Content-Type-Options' => 'nosniff',
-			'Cache-Control'          => 'no-cache, must-revalidate, max-age=0',
 		);
 
 		$this->send_raw_response( $message, $headers, $status, $is_head );
@@ -704,7 +760,6 @@ class Markdown_Delivery_Controller {
 		$headers = array(
 			'X-Content-Type-Options' => 'nosniff',
 			'X-AI-Markdown-Cache'    => 'HIT',
-			'Vary'                   => $this->get_vary_header_value(),
 			'Link'                   => '<' . $safe_url . '>; rel="canonical"',
 		);
 
@@ -742,7 +797,6 @@ class Markdown_Delivery_Controller {
 			'Content-Type'           => $entry->get_content_type(),
 			'X-Content-Type-Options' => 'nosniff',
 			'X-AI-Markdown-Cache'    => $cache_status,
-			'Vary'                   => $this->get_vary_header_value(),
 			'Link'                   => '<' . $safe_url . '>; rel="canonical"',
 		);
 
@@ -782,7 +836,6 @@ class Markdown_Delivery_Controller {
 			'Content-Type'           => 'text/markdown; charset=UTF-8',
 			'X-Content-Type-Options' => 'nosniff',
 			'X-AI-Markdown-Cache'    => $cache_status,
-			'Vary'                   => $this->get_vary_header_value(),
 			'Link'                   => '<' . $safe_url . '>; rel="canonical"',
 		);
 
@@ -810,17 +863,45 @@ class Markdown_Delivery_Controller {
 	 * @return string
 	 */
 	protected function get_vary_header_value() {
-		if ( function_exists( 'headers_list' ) ) {
-			foreach ( headers_list() as $h ) {
-				if ( 0 === stripos( $h, 'Vary:' ) ) {
-					$existing_vary = trim( substr( $h, 5 ) );
-					if ( '' !== $existing_vary ) {
-						return false === stripos( $existing_vary, 'Accept' ) ? $existing_vary . ', Accept' : $existing_vary;
-					}
+		return $this->merge_vary_headers( headers_list() );
+	}
+
+	/**
+	 * Merge whole field names from every Vary line, preserving existing spelling.
+	 *
+	 * @param string[] $headers Pending response headers.
+	 * @return string
+	 */
+	protected function merge_vary_headers( array $headers ) {
+		$fields = array();
+		foreach ( $headers as $line ) {
+			if ( 0 !== stripos( $line, 'Vary:' ) ) {
+				continue;
+			}
+			foreach ( explode( ',', substr( $line, 5 ) ) as $field ) {
+				$field = trim( $field );
+				if ( '*' === $field ) {
+					return '*';
+				}
+				if ( '' !== $field ) {
+					$fields[ strtolower( $field ) ] = $field;
 				}
 			}
 		}
-		return 'Accept';
+		$fields['accept']     = 'Accept';
+		$fields['user-agent'] = 'User-Agent';
+		return implode( ', ', $fields );
+	}
+
+	/**
+	 * Suppress full-page storage after the internal Markdown cache lookup.
+	 */
+	private function prevent_page_storage() {
+		if ( did_action( 'template_redirect' ) && ! defined( 'DONOTCACHEPAGE' ) ) {
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Shared WordPress page-cache plugin convention.
+			define( 'DONOTCACHEPAGE', true );
+		}
+		$this->send_header( 'Cache-Control: private, no-store' );
 	}
 
 	/**
@@ -857,10 +938,12 @@ class Markdown_Delivery_Controller {
 	protected function send_raw_response( $body, array $headers = array(), $status = 200, $is_head = false ) {
 		$this->clean_output_buffers();
 
-		$output = is_string( $body ) ? esc_html( $body ) : '';
+		$output = is_string( $body ) ? Markdown_Renderer::prepare_download( $body ) : '';
 
 		if ( ! $this->headers_sent() ) {
 			status_header( $status );
+			$this->prevent_page_storage();
+			$headers['Vary'] = $this->get_vary_header_value();
 
 			foreach ( $headers as $name => $value ) {
 				if ( '' !== $value && null !== $value ) {
@@ -878,7 +961,8 @@ class Markdown_Delivery_Controller {
 		}
 
 		if ( ! $is_head && '' !== $output ) {
-			echo esc_html( $body );
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Prepared UTF-8 Markdown bytes, not HTML.
+			echo $output;
 		}
 
 		if ( function_exists( 'flush' ) ) {

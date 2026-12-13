@@ -180,7 +180,12 @@ class Content_Resolver {
 	 * @return \WP_Post|null Post object if eligible, null otherwise.
 	 */
 	public function resolve_canonical_post() {
-		if ( is_front_page() || is_home() ) {
+		if ( is_home() ) {
+			// The posts index uses the archive delivery pipeline.
+			return null;
+		}
+
+		if ( is_front_page() ) {
 			if ( ! $this->get_settings()->is_home_enabled() ) {
 				return null;
 			}

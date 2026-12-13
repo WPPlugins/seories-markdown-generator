@@ -523,8 +523,8 @@ class Admin_Settings_Controller {
 								<h3 style="margin-top: 0;"><?php esc_html_e( 'Ready to upgrade to AI Markdown Generator Pro?', 'seories-markdown-generator' ); ?></h3>
 								<p><?php esc_html_e( 'Activate your Pro License to instantly unlock all features across your site.', 'seories-markdown-generator' ); ?></p>
 								<p style="margin-top: 15px; margin-bottom: 0;">
-									<a href="https://ai-markdown.seories.com/" target="_blank" rel="noopener noreferrer" class="button button-primary button-hero"><?php esc_html_e( 'Get Pro / Learn More', 'seories-markdown-generator' ); ?></a>
-									<a href="https://ai-markdown.seories.com/docs/" target="_blank" rel="noopener noreferrer" class="button button-secondary button-hero" style="margin-left: 10px;"><?php esc_html_e( 'Documentation', 'seories-markdown-generator' ); ?></a>
+									<a href="https://ai-markdown.orkunkoksalan.com.tr/" target="_blank" rel="noopener noreferrer" class="button button-primary button-hero"><?php esc_html_e( 'Get Pro / Learn More', 'seories-markdown-generator' ); ?></a>
+									<a href="https://ai-markdown.orkunkoksalan.com.tr/docs/" target="_blank" rel="noopener noreferrer" class="button button-secondary button-hero" style="margin-left: 10px;"><?php esc_html_e( 'Documentation', 'seories-markdown-generator' ); ?></a>
 								</p>
 							</div>
 						</div>

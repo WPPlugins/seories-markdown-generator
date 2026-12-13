@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name:       SEOries Markdown Generator
- * Plugin URI:        https://ai-markdown.seories.com/
+ * Plugin URI:        https://ai-markdown.orkunkoksalan.com.tr/
  * Description:       Generates clean, structured Markdown representations of WordPress content for AI systems, LLMs, and markdown consumers.
- * Version:           0.1.2
+ * Version:           0.1.3
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Mahmut Orkun Köksalan
@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
 
 // Define plugin core constants.
 if ( ! defined( 'AI_MARKDOWN_GENERATOR_VERSION' ) ) {
-	define( 'AI_MARKDOWN_GENERATOR_VERSION', '0.1.2' );
+	define( 'AI_MARKDOWN_GENERATOR_VERSION', '0.1.3' );
 }
 
 if ( ! defined( 'AI_MARKDOWN_GENERATOR_FILE' ) ) {

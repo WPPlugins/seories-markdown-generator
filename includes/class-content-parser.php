@@ -19,6 +19,36 @@ defined( 'ABSPATH' ) || exit;
 class Content_Parser {
 
 	/**
+	 * Clear raw text before libxml can misinterpret closing tags in JS or CSS
+	 * strings as the end of a surrounding content element.
+	 *
+	 * @param string $html Source document or HTML fragment.
+	 * @return string
+	 */
+	public static function clear_raw_text( $html ) {
+		if ( false === stripos( $html, '<script' ) && false === stripos( $html, '<style' ) ) {
+			return $html;
+		}
+
+		if ( method_exists( 'WP_HTML_Tag_Processor', 'set_modifiable_text' ) ) {
+			$tags = new \WP_HTML_Tag_Processor( $html );
+			while ( $tags->next_tag() ) {
+				if ( in_array( $tags->get_tag(), array( 'SCRIPT', 'STYLE' ), true ) ) {
+					$tags->set_modifiable_text( '' );
+				}
+			}
+			return $tags->get_updated_html();
+		}
+
+		// WordPress 6.4–6.6 lacks the text setter. Skip comments and quoted
+		// attributes, matching only complete script/style elements.
+		$attributes = '(?:"[^"]*"|\'[^\']*\'|[^\'"<>]++)*';
+		$pattern    = '~<!--.*?-->(*SKIP)(*F)|<(script|style)(?=[\s/>])' . $attributes . '>.*?</\1\s*>|<[a-z]' . $attributes . '>(*SKIP)(*F)~is';
+		$clean      = preg_replace( $pattern, '', $html );
+		return null === $clean ? $html : $clean;
+	}
+
+	/**
 	 * Convert an HTML string into standard Markdown.
 	 *
 	 * @param string $html Raw HTML content.
@@ -38,6 +68,8 @@ class Content_Parser {
 		// Safely remove null bytes and invalid control characters to prevent C-level truncation,
 		// while preserving normal whitespace characters (\n, \r, \t).
 		$html = preg_replace( '/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/', '', $html );
+
+		$html = self::clear_raw_text( $html );
 
 		// Save previous libxml error state.
 		$prev_use_errors = libxml_use_internal_errors( true );
@@ -271,6 +303,9 @@ class Content_Parser {
 					break;
 
 				case 'div':
+				case 'details':
+				case 'summary':
+				case 'dl':
 				case 'section':
 				case 'article':
 				case 'header':
@@ -281,6 +316,22 @@ class Content_Parser {
 					if ( '' !== $inner ) {
 						$output .= "\n\n" . $inner . "\n\n";
 					}
+					break;
+
+				case 'dt':
+					$output .= "\n\n" . trim( $this->convert_children( $node, $context ) );
+					break;
+
+				case 'dd':
+					$inner = trim( $this->convert_children( $node, $context ) );
+					if ( '' !== $inner ) {
+						$output .= ' ' . $inner . "\n\n";
+					}
+					break;
+
+				case 'title':
+					// SVG data points often carry their own accessible title.
+					$output .= "\n\n" . trim( $this->convert_children( $node, $context ) ) . "\n\n";
 					break;
 
 				case 'span':
@@ -466,6 +517,8 @@ class Content_Parser {
 					break;
 
 				case 'script':
+				case 'style':
+				case 'template':
 				case 'iframe':
 				case 'noscript':
 				case 'form':
@@ -493,11 +546,65 @@ class Content_Parser {
 	 * @return string Converted children content.
 	 */
 	protected function convert_children( \DOMNode $node, array $context ) {
-		$output = '';
+		$output   = '';
+		$previous = null;
 		foreach ( $node->childNodes as $child ) {
-			$output .= $this->convert_node( $child, $context );
+			$part = $this->convert_node( $child, $context );
+			if ( '' === $part ) {
+				continue;
+			}
+
+			if ( $previous instanceof \DOMElement && $child instanceof \DOMElement
+				&& ! preg_match( '/\s$/', $output ) && ! preg_match( '/^\s/', $part ) ) {
+				$output .= $this->field_separator( $node, $previous, $child );
+			}
+			$output  .= $part;
+			$previous = $child;
 		}
 		return $output;
+	}
+
+	/**
+	 * Separate adjacent structured fields, leaving inline prose and punctuation intact.
+	 *
+	 * @param \DOMNode    $container Container of the fields.
+	 * @param \DOMElement $left   Previous visible element.
+	 * @param \DOMElement $right  Next visible element.
+	 * @return string
+	 */
+	private function field_separator( \DOMNode $container, \DOMElement $left, \DOMElement $right ) {
+		if ( ! in_array( $container->nodeName, array( 'div', 'section', 'aside', 'figure', 'time' ), true ) ) {
+			return '';
+		}
+
+		$fields = array( 'span', 'strong', 'b', 'time', 'small', 'data' );
+		if ( ! in_array( $left->nodeName, $fields, true ) || ! in_array( $right->nodeName, $fields, true ) ) {
+			return '';
+		}
+
+		$before = trim( $left->textContent );
+		$after  = trim( $right->textContent );
+		if ( '' === $before || '' === $after ) {
+			return '';
+		}
+
+		$date = '/^\d{4}-\d{2}-\d{2}$/D';
+		if ( preg_match( $date, $before ) && preg_match( $date, $after ) ) {
+			return "\n\n";
+		}
+		if ( preg_match( '/^[\p{L}][^:\n]{0,60}:\s+\S/u', $after ) ) {
+			return "\n\n";
+		}
+
+		// Numeric values next to their labels, including independently bold chart summaries.
+		if ( in_array( $right->nodeName, array( 'strong', 'b', 'data', 'time' ), true )
+			&& preg_match( '/^[+%$€£₺−-]*\d/u', $after ) && preg_match( '/\p{L}/u', $before ) ) {
+			return ' ';
+		}
+		if ( 'small' === $right->nodeName && preg_match( '/\d/u', $before ) && preg_match( '/^[\p{L}\d+%-]/u', $after ) ) {
+			return ' ';
+		}
+		return '';
 	}
 
 	/**

@@ -19,6 +19,27 @@ defined( 'ABSPATH' ) || exit;
 class Markdown_Renderer {
 
 	/**
+	 * Neutralize raw HTML tags without encoding YAML quotes, URLs or code examples.
+	 *
+	 * @param string $markdown Serialized Markdown document.
+	 * @return string
+	 */
+	public static function prepare_download( $markdown ) {
+		// Preserve Markdown code spans and fenced blocks emitted by Content_Parser.
+
+		$pattern = '~(?<!\x60)(\x60+)(?!\x60).*?(?<!\x60)\1(?!\x60)(*SKIP)(*F)|<br\s*/?>(*SKIP)(*F)|</?[a-z][a-z0-9-]*(?:\s[^<>]*)?/?>~is';
+		$output  = preg_replace_callback(
+			$pattern,
+			static function ( $matches ) {
+				return str_replace( array( '<', '>' ), array( '&lt;', '&gt;' ), $matches[0] );
+			},
+			$markdown
+		);
+
+		return null === $output ? str_replace( '<', '&lt;', $markdown ) : $output;
+	}
+
+	/**
 	 * Eligibility evaluator service.
 	 *
 	 * @var Content_Eligibility_Evaluator

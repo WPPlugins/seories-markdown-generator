@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">SEOries Markdown Generator</title>
+  <rect width="256" height="256" rx="48" fill="#F7FAFC"/>
+  <g transform="translate(6 74) scale(.94)" fill="none" stroke="#111820" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M95 22H34C14 22 14 49 34 49h38c20 0 20 35 0 35H18"/>
+    <path d="M95 22l42 48 43-48h49"/>
+    <path d="M229 22h-35c-19 0-22 12-22 25v18c0 13 4 19 22 19h30c19 0 23-8 23-18V57h-35"/>
+  </g>
+  <path d="M97.2 120.06l23.5 27.26" fill="none" stroke="#12A8F4" stroke-width="10.81" stroke-linecap="round"/>
+</svg>

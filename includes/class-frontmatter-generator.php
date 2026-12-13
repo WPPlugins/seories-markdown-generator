@@ -86,7 +86,7 @@ class Frontmatter_Generator {
 	 * @return string YAML frontmatter block (surrounded by ---).
 	 */
 	public function generate_for_archive( Archive_Context $context ) {
-		$content_type = 'post_type_archive' === $context->get_context_type() ? 'archive' : 'taxonomy';
+		$content_type = in_array( $context->get_context_type(), array( 'post_type_archive', 'posts_index' ), true ) ? 'archive' : 'taxonomy';
 
 		$meta = array(
 			'title'        => $context->get_title(),
@@ -160,6 +160,9 @@ class Frontmatter_Generator {
 	 * @return string YAML block.
 	 */
 	protected function to_yaml( array $data ) {
+		if ( isset( $data['title'] ) && is_string( $data['title'] ) ) {
+			$data['title'] = html_entity_decode( $data['title'], ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		}
 		$yaml = "---\n";
 		foreach ( $data as $key => $value ) {
 			$safe_key = $this->sanitize_key( $key );
@@ -266,6 +269,14 @@ class Frontmatter_Generator {
 
 		// Remove other non-printable/control characters.
 		$escaped = preg_replace( '/[\x00-\x1F\x7F]/', '', $escaped );
+
+		// YAML treats NEL and Unicode line separators as breaks in some parsers.
+		$escaped = str_replace(
+			array( "\u{0085}", "\u{2028}", "\u{2029}", '<', '>' ),
+			array( '\u0085', '\u2028', '\u2029', '\u003C', '\u003E' ),
+			$escaped
+		);
+		$escaped = preg_replace( '/[\x{0080}-\x{009F}\x{FFFE}\x{FFFF}]/u', '', $escaped );
 
 		return '"' . $escaped . '"';
 	}

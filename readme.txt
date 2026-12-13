@@ -4,7 +4,7 @@ Tags: markdown, ai, llm, seo, content negotiation
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.1.2
+Stable tag: 0.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,7 +28,7 @@ Generates clean, structured Markdown representations of WordPress content for AI
 * **High-Performance Caching**: Integrates with WordPress Object Cache API (Redis / Memcached) with automatic Transients fallback, conditional HTTP (ETag / 304 Not Modified), and event-driven cache invalidation.
 * **Buffer-Isolated Raw Delivery**: Unified output buffer management ensuring newlines, frontmatter, and code fences are never corrupted by third-party HTML minifiers or theme output filters.
 * **Admin Preview & Download**: Authorized post editors can preview generated Markdown, inspect live extraction diagnostics, copy to clipboard, or download `.md` files directly from the WordPress editor.
-* **Official Documentation**: Comprehensive guides, bot user-agent tables, and integration tutorials are available at https://ai-markdown.seories.com/docs/
+* **Official Documentation**: Comprehensive guides, bot user-agent tables, and integration tutorials are available at https://ai-markdown.orkunkoksalan.com.tr/docs/
 
 == Installation ==
 
@@ -41,7 +41,7 @@ Generates clean, structured Markdown representations of WordPress content for AI
 
 = Where can I find documentation and technical guides? =
 
-Comprehensive technical documentation, AI crawler reference tables, and setup guides are available at https://ai-markdown.seories.com/docs/ . Official product information is available at https://ai-markdown.seories.com/ .
+Comprehensive technical documentation, AI crawler reference tables, and setup guides are available at https://ai-markdown.orkunkoksalan.com.tr/docs/ . Official product information is available at https://ai-markdown.orkunkoksalan.com.tr/ .
 
 = Who is the author of this plugin? =
 
@@ -70,6 +70,8 @@ Yes. Navigate to **Settings > SEOries Markdown Generator > Selector & Kurallar**
 
 = How does caching and invalidation work? =
 
+For full-page caches and CDNs that run before WordPress, bypass cache reads and writes for requests with text/markdown in Accept and for automatic delivery bot user agents if enabled. Preserve Vary: Accept, User-Agent and respect private, no-store. Purge older HTML and Markdown variants when changing these rules.
+
 Markdown responses are cached using the WordPress Object Cache (if available) or Transients API. When content is published, updated, trashed, or settings change, the cache generation key is automatically incremented.
 
 = How do I translate the plugin into other languages? =
@@ -85,6 +87,13 @@ Translations for official WordPress.org releases are managed via translate.wordp
 5. Single post Markdown Preview modal with copy to clipboard and `.md` file download.
 
 == Changelog ==
+
+= 0.1.3 =
+* Fixed the posts index and paginated blog listings when using a static front page.
+* Preserved existing Vary headers and separated HTML and Markdown responses by Accept and User-Agent.
+* Fixed YAML quoting and Markdown downloads, including apostrophes and query strings.
+* Improved extraction of rendered blocks, chart labels, dates and metrics, and excluded inline scripts and styles.
+* Updated product and documentation links.
 
 = 0.1.2 =
 * Added descriptive helper texts to archive scope settings.

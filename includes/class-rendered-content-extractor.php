@@ -215,6 +215,8 @@ class Rendered_Content_Extractor {
 
 		$previous_libxml_state = libxml_use_internal_errors( true );
 
+		$html = Content_Parser::clear_raw_text( $html );
+
 		// Preprocess <main> tag for libxml HTML4 parser compatibility so child nodes are preserved.
 		$html = preg_replace( '/<main(\s|>)/i', '<div data-tag="main"$1', $html );
 		$html = str_ireplace( '</main>', '</div>', $html );
